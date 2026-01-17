@@ -7,10 +7,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 let map;
-let busMarker = null;          // ONLY ONE MARKER
-let allBuses = [];             // Stores query results
+let busMarker = null;        
+let allBuses = [];            
 
-// 🔹 Initialize map once
+
 function initMap(lat, lng) {
   if (!map) {
     map = L.map("map").setView([lat, lng], 13);
@@ -21,17 +21,17 @@ function initMap(lat, lng) {
   }
 }
 
-// 🔹 Show ONE bus marker only
+
 function showBus(bus) {
   const { lat, lng, busNo } = bus;
 
   initMap(lat, lng);
 
   if (busMarker) {
-    // ✅ MOVE existing marker
+    
     busMarker.setLatLng([lat, lng]);
   } else {
-    // ✅ Create marker ONCE
+    
     busMarker = L.marker([lat, lng])
       .addTo(map)
       .bindPopup(`Bus No: ${busNo}`)
@@ -41,7 +41,7 @@ function showBus(bus) {
   map.setView([lat, lng], 14);
 }
 
-// 🔍 SEARCH BUS
+
 window.searchBus = function () {
   const source = document.getElementById("source").value.trim();
   const destination = document.getElementById("destination").value.trim();
@@ -69,7 +69,7 @@ window.searchBus = function () {
     dropdown.innerHTML = `<option value="">Select a bus</option>`;
     container.style.display = "none";
 
-    // ❌ Remove old marker when searching again
+   
     if (busMarker) {
       map.removeLayer(busMarker);
       busMarker = null;
@@ -81,10 +81,10 @@ window.searchBus = function () {
     }
 
     if (allBuses.length === 1) {
-      // ✅ ONLY ONE BUS → SHOW DIRECTLY
+
       showBus(allBuses[0]);
     } else {
-      // ✅ MULTIPLE BUSES → SHOW DROPDOWN
+      
       container.style.display = "block";
       allBuses.forEach(bus => {
         const option = document.createElement("option");
@@ -96,14 +96,13 @@ window.searchBus = function () {
   });
 };
 
-// 🚌 SHOW SELECTED BUS
 window.showSelectedBus = function () {
   const selectedId = document.getElementById("busSelect").value;
   if (!selectedId) return;
 
   const selectedBus = allBuses.find(bus => bus.id === selectedId);
 
-  // ❌ Remove previous marker
+  
   if (busMarker) {
     map.removeLayer(busMarker);
     busMarker = null;

@@ -6,7 +6,7 @@ import {
 import { doc, setDoc, getDoc }
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// REGISTER
+
 window.register = async function () {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value.trim();
@@ -28,7 +28,7 @@ window.register = async function () {
   window.location.href = "index.html";
 };
 
-// LOGIN
+
 window.login = async function () {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value.trim();

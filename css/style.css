@@ -2,10 +2,10 @@ body { font-family: Arial; padding: 20px; }
 input, button, select { display: block; margin: 10px 0; padding: 8px; }
 
 
-/* Google Font */
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
-/* Reset */
+
 * {
   margin: 0;
   padding: 0;
@@ -13,7 +13,6 @@ input, button, select { display: block; margin: 10px 0; padding: 8px; }
   font-family: 'Poppins', sans-serif;
 }
 
-/* Body */
 body {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea, #764ba2);
@@ -22,7 +21,7 @@ body {
   align-items: center;
 }
 
-/* Form Container */
+
 .container {
   background: #fff;
   width: 100%;
@@ -32,7 +31,7 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Headings */
+
 h2 {
   text-align: center;
   margin-bottom: 25px;
@@ -40,11 +39,10 @@ h2 {
   font-weight: 600;
 }
 
-/* Inputs & Select stacked one by one */
 input, select {
   width: 100%;
   padding: 12px 14px;
-  margin-bottom: 16px; /* stacked with space */
+  margin-bottom: 16px;
   border-radius: 8px;
   border: 1px solid #ccc;
   font-size: 14px;
@@ -58,11 +56,10 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
 }
 
-/* Button (one below inputs) */
 button {
   width: 100%;
   padding: 12px;
-  margin-top: 10px; /* separate from inputs */
+  margin-top: 10px; 
   border: none;
   border-radius: 8px;
   background: linear-gradient(135deg, #667eea, #764ba2);
@@ -78,7 +75,7 @@ button:hover {
   box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
 }
 
-/* Link below button */
+
 a {
   display: block;
   text-align: center;
@@ -92,7 +89,7 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Mobile Friendly */
+
 @media (max-width: 480px) {
   .container {
     padding: 25px;

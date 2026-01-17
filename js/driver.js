@@ -21,10 +21,10 @@ window.startTracking = function () {
     return;
   }
 
-  // 🔐 ONE DOCUMENT PER BUS
+
   const busRef = doc(db, "liveBuses", busNo);
 
-  // 🛑 Prevent multiple tracking starts
+  
   if (watchId !== null) return;
 
   watchId = navigator.geolocation.watchPosition(
@@ -44,7 +44,7 @@ window.startTracking = function () {
             lng,
             updatedAt: new Date()
           },
-          { merge: true } // 🔁 UPDATE, NOT CREATE
+          { merge: true } 
         );
 
         if (!isTrackingStarted) {

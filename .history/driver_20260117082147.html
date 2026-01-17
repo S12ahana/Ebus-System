@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Driver Panel</title>
+  <link rel="stylesheet" href="css/driver.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Driver Panel</h2>
+    <p>Enter your bus details to start live tracking</p>
+
+    <div class="input-group">
+      <i class="fas fa-bus"></i>
+      <input id="busNo" placeholder="Bus Number">
+    </div>
+
+    <div class="input-group">
+      <i class="fas fa-road"></i>
+      <input id="type" placeholder="Bus Type">
+    </div>
+
+    <div class="input-group">
+      <i class="fas fa-location-dot"></i>
+      <input id="source" placeholder="Source">
+    </div>
+
+    <div class="input-group">
+      <i class="fas fa-location-dot"></i>
+      <input id="destination" placeholder="Destination">
+    </div>
+
+    <button onclick="startTracking()">Start Live Tracking</button>
+  </div>
+
+ 
+  <div class="popup-overlay" id="popup">
+    <div class="popup">
+      <i class="fas fa-satellite-dish"></i>
+      <h3>Live Tracking Started</h3>
+      <p>Your bus location is now being tracked.</p>
+      <button onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+
+  <script type="module" src="js/driver.js"></script>
+
+  <script>
+    function showPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
